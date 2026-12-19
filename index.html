@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Jordan Summerlin | IT Infrastructure & Cloud Specialist</title>
+		<style>
+			:root {
+				--bg: #f8fafc;
+				--surface: #ffffff;
+				--text: #1e293b;
+				--muted: #475569;
+				--primary: #0f172a;
+				--accent: #2563eb;
+				--accent-soft: #eff6ff;
+				--border: #e2e8f0;
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family:
+					-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+					Arial, sans-serif;
+				background-color: var(--bg);
+				color: var(--text);
+				line-height: 1.6;
+				padding: 2rem 1rem;
+			}
+
+			.container {
+				max-width: 880px;
+				margin: 0 auto;
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				padding: 2.5rem 3rem;
+				box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+			}
+
+			/* Header with Photo */
+			header {
+				display: flex;
+				align-items: flex-start;
+				gap: 1.75rem;
+				border-bottom: 2px solid var(--border);
+				padding-bottom: 1.5rem;
+				margin-bottom: 2rem;
+			}
+
+			.profile-photo {
+				width: 115px;
+				height: 115px;
+				border-radius: 50%;
+				object-fit: cover;
+				border: 3px solid var(--border);
+				flex-shrink: 0;
+				margin-top: 0.25rem;
+			}
+
+			.header-content {
+				flex: 1;
+			}
+
+			h1 {
+				font-size: 2.1rem;
+				color: var(--primary);
+				letter-spacing: -0.02em;
+				margin-bottom: 0.25rem;
+			}
+
+			.subtitle {
+				font-size: 1.11rem;
+				font-weight: 600;
+				color: var(--accent);
+				margin-bottom: 0.75rem;
+			}
+
+			.meta-bar {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem 1.5rem;
+				font-size: 0.92rem;
+				color: var(--muted);
+				margin-bottom: 1rem;
+			}
+
+			.visa-badge {
+				display: inline-block;
+				background: var(--accent-soft);
+				color: var(--accent);
+				font-weight: 600;
+				font-size: 0.88rem;
+				padding: 0.35rem 0.75rem;
+				border-radius: 6px;
+				border: 1px solid #bfdbfe;
+				margin-bottom: 1.25rem;
+			}
+
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+			}
+
+			.btn {
+				display: inline-block;
+				padding: 0.55rem 1.1rem;
+				border-radius: 6px;
+				font-size: 0.9rem;
+				font-weight: 600;
+				text-decoration: none;
+				transition: background 0.15s ease;
+			}
+
+			.btn-primary {
+				background: var(--accent);
+				color: #ffffff;
+			}
+
+			.btn-primary:hover {
+				background: #1d4ed8;
+			}
+
+			.btn-outline {
+				background: var(--surface);
+				color: var(--primary);
+				border: 1px solid var(--border);
+			}
+
+			.btn-outline:hover {
+				background: var(--bg);
+			}
+
+			/* Sections */
+			section {
+				margin-bottom: 2.25rem;
+			}
+
+			h2 {
+				font-size: 1.2rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--primary);
+				border-bottom: 1px solid var(--border);
+				padding-bottom: 0.4rem;
+				margin-bottom: 1rem;
+			}
+
+			p {
+				margin-bottom: 0.85rem;
+				color: var(--text);
+			}
+
+			/* Certifications Grid */
+			.cert-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+				gap: 0.85rem;
+			}
+
+			.cert-card {
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 0.85rem 1rem;
+				background: var(--bg);
+			}
+
+			.cert-title {
+				font-weight: 700;
+				color: var(--primary);
+				font-size: 0.98rem;
+			}
+
+			.cert-detail {
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+
+			/* Skills */
+			.skills-list {
+				list-style: none;
+			}
+
+			.skills-list li {
+				margin-bottom: 0.5rem;
+				font-size: 0.96rem;
+			}
+
+			.skills-list strong {
+				color: var(--primary);
+			}
+
+			/* Projects */
+			.project-card {
+				border: 1px solid var(--border);
+				border-radius: 8px;
+				padding: 1.25rem;
+				margin-bottom: 1rem;
+				background: #ffffff;
+			}
+
+			.project-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				margin-bottom: 0.5rem;
+			}
+
+			.project-title {
+				font-size: 1.08rem;
+				font-weight: 700;
+				color: var(--primary);
+			}
+
+			.project-tags {
+				font-size: 0.82rem;
+				font-weight: 600;
+				color: var(--accent);
+				background: var(--accent-soft);
+				padding: 0.2rem 0.6rem;
+				border-radius: 4px;
+			}
+
+			.project-card ul {
+				margin-left: 1.25rem;
+				margin-top: 0.5rem;
+				font-size: 0.94rem;
+				color: var(--muted);
+			}
+
+			.project-card li {
+				margin-bottom: 0.35rem;
+			}
+
+			/* Experience & Education */
+			.exp-item {
+				margin-bottom: 1.25rem;
+			}
+
+			.exp-header {
+				display: flex;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				font-weight: 700;
+				color: var(--primary);
+			}
+
+			.exp-sub {
+				font-size: 0.9rem;
+				color: var(--muted);
+				margin-bottom: 0.4rem;
+			}
+
+			.exp-item ul {
+				margin-left: 1.25rem;
+				font-size: 0.95rem;
+			}
+
+			/* Footer */
+			footer {
+				border-top: 1px solid var(--border);
+				padding-top: 1.25rem;
+				text-align: center;
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+
+			/* Mobile Stacking */
+			@media (max-width: 640px) {
+				.container {
+					padding: 1.5rem 1.25rem;
+				}
+				header {
+					flex-direction: column;
+					align-items: center;
+					text-align: center;
+					gap: 1rem;
+				}
+				.meta-bar,
+				.actions {
+					justify-content: center;
+				}
+				h1 {
+					font-size: 1.7rem;
+				}
+			}
+
+			@media print {
+				body {
+					background: #ffffff;
+					padding: 0;
+				}
+				.container {
+					border: none;
+					box-shadow: none;
+					padding: 0;
+				}
+				.actions {
+					display: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main class="container">
+			<!-- HEADER -->
+			<header>
+				<img src="profile.jpg" alt="Jordan Summerlin" class="profile-photo" />
+				<div class="header-content">
+					<h1>Jordan Summerlin</h1>
+					<div class="subtitle">
+						IT Infrastructure &amp; Cloud Support Specialist | AWS Certified
+						&amp; CompTIA Trifecta
+					</div>
+					<div class="meta-bar">
+						<span>📍 Greater Tokyo Area (Chiba, Japan)</span>
+						<span>✉️ jordansummerlinl@gmail.com</span>
+					</div>
+					<div class="visa-badge">
+						✓ Work Authorization: Valid Japan Work Visa (Engineer / Humanities)
+						– Eligible for Direct Hire
+					</div>
+					<div class="actions">
+						<a
+							href="resume.pdf"
+							class="btn btn-primary"
+							target="_blank"
+							rel="noopener"
+							>View / Download PDF Resume</a
+						>
+						<a
+							href="https://github.com/JL-Summer"
+							class="btn btn-outline"
+							target="_blank"
+							rel="noopener"
+							>GitHub</a
+						>
+						<a
+							href="https://linkedin.com/in/jordansummerlin"
+							class="btn btn-outline"
+							target="_blank"
+							rel="noopener"
+							>LinkedIn</a
+						>
+						<a
+							href="https://credly.com/users/jordan-summerlin-l"
+							class="btn btn-outline"
+							target="_blank"
+							rel="noopener"
+							>Credly Badges</a
+						>
+					</div>
+				</div>
+			</header>
+
+			<!-- SUMMARY -->
+			<section>
+				<h2>Professional Summary</h2>
+				<p>
+					Detail-oriented IT Infrastructure and Cloud Specialist transitioning
+					into technical operations with
+					<strong>6 years of maintained AWS cloud certification</strong> and the
+					complete <strong>CompTIA Trifecta (A+, Network+, Security+)</strong>.
+					Brings 15+ years of professional experience in Japan, combining deep
+					expertise in user communication, documentation, and troubleshooting
+					under pressure with hands-on skills in AWS architecture, Windows/Linux
+					administration, and network security.
+				</p>
+			</section>
+
+			<!-- CERTIFICATIONS -->
+			<section>
+				<h2>Certifications &amp; Languages</h2>
+				<div class="cert-grid">
+					<div class="cert-card">
+						<div class="cert-title">
+							AWS Certified Solutions Architect – Associate
+						</div>
+						<div class="cert-detail">Active (Maintained 6 years)</div>
+					</div>
+					<div class="cert-card">
+						<div class="cert-title">AWS Certified Cloud Practitioner</div>
+						<div class="cert-detail">Active (Maintained 6 years)</div>
+					</div>
+					<div class="cert-card">
+						<div class="cert-title">CompTIA Security+</div>
+						<div class="cert-detail">Active</div>
+					</div>
+					<div class="cert-card">
+						<div class="cert-title">CompTIA Network+</div>
+						<div class="cert-detail">Active</div>
+					</div>
+					<div class="cert-card">
+						<div class="cert-title">CompTIA A+</div>
+						<div class="cert-detail">Active</div>
+					</div>
+					<div class="cert-card">
+						<div class="cert-title">
+							Japanese Language Proficiency Test (JLPT) N2
+						</div>
+						<div class="cert-detail">
+							Reading, Technical Documentation &amp; Workplace Comprehension
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- TECHNICAL SKILLS -->
+			<section>
+				<h2>Technical Skills</h2>
+				<ul class="skills-list">
+					<li>
+						<strong>Cloud Platforms (AWS):</strong> EC2, S3, VPC, IAM,
+						CloudFront, Route 53, ACM, CloudWatch, Security Groups &amp; NACLs
+					</li>
+					<li>
+						<strong>Operating Systems:</strong> Windows 10/11, Windows Server
+						(Active Directory, Group Policy, DNS, DHCP), Linux (Ubuntu, Amazon
+						Linux, Bash CLI)
+					</li>
+					<li>
+						<strong>Networking &amp; Security:</strong> TCP/IP, Subnetting,
+						VLANs, VPNs, SSH, TLS/SSL, Firewall Rules, Endpoint Hardening,
+						Incident Triage
+					</li>
+					<li>
+						<strong>IT Support &amp; Tools:</strong> Ticket Management
+						Workflows, Root Cause Analysis, Technical SOP Documentation,
+						Git/GitHub, VirtualBox / Hyper-V
+					</li>
+				</ul>
+			</section>
+			<!-- HANDS-ON PROJECTS & HOME LABS -->
+			<section>
+				<h2>Hands-On Technical Projects &amp; Home Labs</h2>
+				<p style="font-size: 0.94rem; color: var(--muted); margin-bottom: 1rem">
+					Self-built cloud and virtualized home lab environments designed to
+					apply AWS architecture, Windows Server administration, and network
+					security concepts in practice.
+				</p>
+
+				<article class="project-card">
+					<div class="project-header">
+						<span class="project-title"
+							>1. Serverless HTTPS Resume Architecture on AWS</span
+						>
+						<span class="project-tags"
+							>AWS S3 • CloudFront • Route 53 • ACM • IAM</span
+						>
+					</div>
+					<p>
+						Designed, deployed, and secured a highly available static web
+						architecture to host this portfolio with automated TLS encryption
+						and least-privilege access controls.
+					</p>
+					<ul>
+						<li>
+							Configured a private <strong>Amazon S3</strong> bucket blocked
+							from public access, restricting object retrieval strictly to
+							<strong>CloudFront Origin Access Control (OAC)</strong>.
+						</li>
+						<li>
+							Provisioned a custom domain via <strong>Route 53</strong> and
+							issued an SSL/TLS certificate using
+							<strong>AWS Certificate Manager (ACM)</strong> to enforce
+							HTTPS-only traffic.
+						</li>
+						<li>
+							Applied scoped <strong>IAM policies</strong> following
+							least-privilege principles for site deployment and content
+							updates.
+						</li>
+					</ul>
+				</article>
+
+				<article class="project-card">
+					<div class="project-header">
+						<span class="project-title"
+							>2. Enterprise Windows Server &amp; Active Directory Home
+							Lab</span
+						>
+						<span class="project-tags"
+							>Windows Server • Active Directory • GPO • DNS/DHCP</span
+						>
+					</div>
+					<p>
+						Built a virtualized corporate domain environment simulating Tier
+						1/Tier 2 enterprise IT support workflows, identity management, and
+						endpoint security policies.
+					</p>
+					<ul>
+						<li>
+							Deployed <strong>Windows Server</strong> as a Domain Controller
+							configured with integrated <strong>DNS and DHCP</strong> services
+							for domain-joined Windows 11 client workstations.
+						</li>
+						<li>
+							Structured Organizational Units (OUs) and automated user
+							onboarding/offboarding, role-based security groups, and password
+							resets in <strong>Active Directory</strong>.
+						</li>
+						<li>
+							Enforced workstation security baselines via
+							<strong>Group Policy Objects (GPOs)</strong>, including password
+							complexity, drive mapping, and restricted Control Panel access.
+						</li>
+					</ul>
+				</article>
+
+				<article class="project-card">
+					<div class="project-header">
+						<span class="project-title"
+							>3. Multi-Tier AWS VPC &amp; Linux Bastion Hardening Lab</span
+						>
+						<span class="project-tags"
+							>AWS VPC • EC2 • Amazon Linux • SSH • Security Groups</span
+						>
+					</div>
+					<p>
+						Architected an isolated network topology demonstrating network
+						segmentation, secure remote administration, and Linux server
+						hardening.
+					</p>
+					<ul>
+						<li>
+							Created a custom <strong>VPC</strong> split across two
+							Availability Zones with public and private subnets, custom Route
+							Tables, and an Internet Gateway.
+						</li>
+						<li>
+							Deployed a hardened
+							<strong>Amazon Linux EC2 bastion host</strong> in the public
+							subnet to securely administer private backend instances via
+							<strong>SSH key-pair authentication</strong>.
+						</li>
+						<li>
+							Configured stateful <strong>Security Groups</strong> and stateless
+							<strong>Network ACLs</strong> to enforce strict port-level traffic
+							filtering and verified connectivity using Linux CLI tools
+							(<code>ping</code>, <code>traceroute</code>, <code>ss</code>,
+							<code>curl</code>).
+						</li>
+					</ul>
+				</article>
+			</section>
+
+			<!-- PROFESSIONAL EXPERIENCE -->
+			<section>
+				<h2>Professional Experience</h2>
+				<div class="exp-item">
+					<div class="exp-header">
+						<span>Manager, Supervisor &amp; Senior Educator</span>
+						<span>2013 – Present</span>
+					</div>
+					<div class="exp-sub">
+						[Actual Company Name] | Greater Tokyo &amp; Chiba, Japan
+					</div>
+					<ul>
+						<li>
+							Supervised, trained, and supported instructional teams while
+							developing standardized operational procedures (SOPs)—directly
+							transferable to Tier 1/2 user support, onboarding, and
+							knowledge-base documentation.
+						</li>
+						<li>
+							Acted as the primary point of escalation for operational,
+							scheduling, and classroom hardware/AV/network issues under strict
+							time constraints to prevent downtime.
+						</li>
+						<li>
+							Maintained 13+ years of consistent, reliable cross-cultural
+							collaboration within a Japanese organization, utilizing JLPT N2
+							reading comprehension to navigate internal notices and vendor
+							documentation.
+						</li>
+					</ul>
+				</div>
+				<p style="font-size: 0.88rem; color: var(--muted)">
+					<strong>Earlier Experience (2010 – 2013):</strong> English Instructor,
+					Public Junior High School | Saitama, Japan
+				</p>
+			</section>
+
+			<!-- EDUCATION -->
+			<section>
+				<h2>Education</h2>
+				<div class="exp-item">
+					<div class="exp-header">
+						<span>Bachelor of Arts (B.A.)</span>
+						<span
+							>University of North Carolina at Wilmington, United States</span
+						>
+					</div>
+				</div>
+			</section>
+
+			    <footer>
+      <div>Hosted on AWS S3 &amp; CloudFront • Powered by AWS Lambda &amp; DynamoDB</div>
+      <div style="margin-top: 0.4rem; font-weight: 600; color: var(--primary);">
+        Site Visits: <span id="visitor-count">Loading...</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+		</main>
+	</body>
+</html>
