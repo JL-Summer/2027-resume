@@ -430,125 +430,63 @@
 						VLANs, VPNs, SSH, TLS/SSL, Firewall Rules, Endpoint Hardening,
 						Incident Triage
 					</li>
-					<li>
-						<strong>IT Support &amp; Tools:</strong> Ticket Management
-						Workflows, Root Cause Analysis, Technical SOP Documentation,
-						Git/GitHub, VirtualBox / Hyper-V
-					</li>
+					<li><strong>IT Support &amp; Tools:</strong> Ticket Management Workflows, Root Cause Analysis, Technical SOP Documentation, Git/GitHub, VMware Workstation</li>
+
 				</ul>
 			</section>
 			<!-- HANDS-ON PROJECTS & HOME LABS -->
 			<section>
 				<h2>Hands-On Technical Projects &amp; Home Labs</h2>
-				<p style="font-size: 0.94rem; color: var(--muted); margin-bottom: 1rem">
-					Self-built cloud and virtualized home lab environments designed to
-					apply AWS architecture, Windows Server administration, and network
-					security concepts in practice.
-				</p>
+<p class="section-intro">Self-built cloud and virtualized home lab environments designed to apply AWS architecture, Windows Server administration, and network security concepts in practice.</p>
 
-				<article class="project-card">
-					<div class="project-header">
-						<span class="project-title"
-							>1. Serverless HTTPS Resume Architecture on AWS</span
-						>
-						<span class="project-tags"
-							>AWS S3 • CloudFront • Route 53 • ACM • IAM</span
-						>
-					</div>
-					<p>
-						Designed, deployed, and secured a highly available static web
-						architecture to host this portfolio with automated TLS encryption
-						and least-privilege access controls.
-					</p>
-					<ul>
-						<li>
-							Configured a private <strong>Amazon S3</strong> bucket blocked
-							from public access, restricting object retrieval strictly to
-							<strong>CloudFront Origin Access Control (OAC)</strong>.
-						</li>
-						<li>
-							Provisioned a custom domain via <strong>Route 53</strong> and
-							issued an SSL/TLS certificate using
-							<strong>AWS Certificate Manager (ACM)</strong> to enforce
-							HTTPS-only traffic.
-						</li>
-						<li>
-							Applied scoped <strong>IAM policies</strong> following
-							least-privilege principles for site deployment and content
-							updates.
-						</li>
-					</ul>
-				</article>
+<div class="project-item">
+    <div class="project-header">
+        <div>
+            <div class="project-title">1. Full-Stack Serverless Resume &amp; Visitor Counter on AWS</div>
+            <div class="project-tech">AWS S3 &bull; CloudFront (OAC) &bull; Route 53 &bull; ACM &bull; Lambda (Python) &bull; DynamoDB &bull; CloudWatch</div>
+        </div>
+        <a href="https://github.com/JL-Summer/2027-resume" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;">GitHub Repo &nearr;</a>
+    </div>
+    <p class="project-desc">Designed, deployed, and secured a serverless web portfolio with automated TLS encryption, real-time visitor tracking, and FinOps cost guardrails.</p>
+    <ul>
+        <li>Configured a private <strong>Amazon S3</strong> bucket blocked from public access, restricting object retrieval strictly to <strong>CloudFront Origin Access Control (OAC)</strong> with dual-stack IPv4/IPv6 <strong>Route 53</strong> Alias routing and <strong>ACM</strong> HTTPS enforcement.</li>
+        <li>Engineered a serverless visitor counter using a <strong>Python AWS Lambda</strong> Function URL (CORS-restricted) executing atomic updates against <strong>Amazon DynamoDB</strong> via least-privilege IAM permissions.</li>
+        <li>Implemented automated abuse and cost protection using Lambda Reserved Concurrency alongside a <strong>CloudWatch Metric Alarm</strong> and <strong>Amazon SNS</strong> circuit-breaker function.</li>
+    </ul>
+</div>
 
-				<article class="project-card">
-					<div class="project-header">
-						<span class="project-title"
-							>2. Enterprise Windows Server &amp; Active Directory Home
-							Lab</span
-						>
-						<span class="project-tags"
-							>Windows Server • Active Directory • GPO • DNS/DHCP</span
-						>
-					</div>
-					<p>
-						Built a virtualized corporate domain environment simulating Tier
-						1/Tier 2 enterprise IT support workflows, identity management, and
-						endpoint security policies.
-					</p>
-					<ul>
-						<li>
-							Deployed <strong>Windows Server</strong> as a Domain Controller
-							configured with integrated <strong>DNS and DHCP</strong> services
-							for domain-joined Windows 11 client workstations.
-						</li>
-						<li>
-							Structured Organizational Units (OUs) and automated user
-							onboarding/offboarding, role-based security groups, and password
-							resets in <strong>Active Directory</strong>.
-						</li>
-						<li>
-							Enforced workstation security baselines via
-							<strong>Group Policy Objects (GPOs)</strong>, including password
-							complexity, drive mapping, and restricted Control Panel access.
-						</li>
-					</ul>
-				</article>
+<div class="project-item">
+    <div class="project-header">
+        <div>
+            <div class="project-title">2. Enterprise Windows Server &amp; Active Directory Home Lab</div>
+            <div class="project-tech">Windows Server 2022 &bull; Active Directory (AD DS) &bull; Group Policy (GPO) &bull; DNS &bull; DHCP &bull; VMware Workstation</div>
+        </div>
+        <a href="https://github.com/JL-Summer/windows-server-ad-lab" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;">GitHub Repo &nearr;</a>
+    </div>
+    <p class="project-desc">Built a virtualized corporate domain environment in VMware Workstation simulating Tier 1/Tier 2 enterprise IT support workflows, identity management, and endpoint security baselines.</p>
+    <ul>
+        <li>Promoted <strong>Windows Server 2022</strong> to a Domain Controller (<code>corp.local</code>) configured with integrated <strong>DNS and DHCP</strong> services for domain-joined Windows 11 Enterprise workstations.</li>
+        <li>Structured Organizational Units (<code>CorpUsers</code>, <code>CorpWorkstations</code>, <code>IT-Admins</code>) and configured role-based security groups and user accounts in <strong>Active Directory</strong>.</li>
+        <li>Enforced domain-wide password and account lockout policies alongside targeted <strong>Group Policy Objects (GPOs)</strong> restricting Control Panel and system settings for standard users.</li>
+    </ul>
+</div>
 
-				<article class="project-card">
-					<div class="project-header">
-						<span class="project-title"
-							>3. Multi-Tier AWS VPC &amp; Linux Bastion Hardening Lab</span
-						>
-						<span class="project-tags"
-							>AWS VPC • EC2 • Amazon Linux • SSH • Security Groups</span
-						>
-					</div>
-					<p>
-						Architected an isolated network topology demonstrating network
-						segmentation, secure remote administration, and Linux server
-						hardening.
-					</p>
-					<ul>
-						<li>
-							Created a custom <strong>VPC</strong> split across two
-							Availability Zones with public and private subnets, custom Route
-							Tables, and an Internet Gateway.
-						</li>
-						<li>
-							Deployed a hardened
-							<strong>Amazon Linux EC2 bastion host</strong> in the public
-							subnet to securely administer private backend instances via
-							<strong>SSH key-pair authentication</strong>.
-						</li>
-						<li>
-							Configured stateful <strong>Security Groups</strong> and stateless
-							<strong>Network ACLs</strong> to enforce strict port-level traffic
-							filtering and verified connectivity using Linux CLI tools
-							(<code>ping</code>, <code>traceroute</code>, <code>ss</code>,
-							<code>curl</code>).
-						</li>
-					</ul>
-				</article>
+<div class="project-item">
+    <div class="project-header">
+        <div>
+            <div class="project-title">3. Multi-Tier AWS VPC &amp; Linux Bastion Hardening Lab</div>
+            <div class="project-tech">AWS VPC &bull; EC2 (Amazon Linux 2023) &bull; Security Groups &bull; SSH ProxyJump &bull; OpenSSH Hardening</div>
+        </div>
+        <a href="https://github.com/JL-Summer/aws-vpc-bastion-hardening" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap;">GitHub Repo &nearr;</a>
+    </div>
+    <p class="project-desc">Architected an isolated multi-AZ network topology demonstrating network segmentation, zero-key remote administration, and Linux server hardening.</p>
+    <ul>
+        <li>Provisioned a custom <strong>VPC</strong> across two Availability Zones with public and private subnets, custom Route Tables, and an Internet Gateway.</li>
+        <li>Configured chained stateful <strong>Security Groups</strong> to restrict public Bastion SSH access to a single admin IP while isolating private backend instances from direct internet exposure.</li>
+        <li>Verified zero-key SSH tunneling via <strong>ProxyCommand</strong>, hardened <code>sshd</code> (disabling root login, password auth, and X11 forwarding), and audited network isolation using <code>ip</code>, <code>ss</code>, and <code>curl</code>.</li>
+    </ul>
+</div>
+
 			</section>
 
 			<!-- PROFESSIONAL EXPERIENCE -->
@@ -560,7 +498,7 @@
 						<span>2013 – Present</span>
 					</div>
 					<div class="exp-sub">
-						[Actual Company Name] | Greater Tokyo &amp; Chiba, Japan
+						Green Bear English | Greater Tokyo &amp; Chiba, Japan
 					</div>
 					<ul>
 						<li>
