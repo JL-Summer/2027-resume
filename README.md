@@ -5,6 +5,8 @@
 
 A cloud-native, HTTPS-secured personal resume portfolio built on AWS serverless services—inspired by the **Cloud Resume Challenge**—featuring a live visitor counter backed by Python on AWS Lambda and Amazon DynamoDB, plus automated CloudWatch cost protection.
 
+![Portfolio Preview](preview.png)
+
 ---
 
 ## Architecture Overview
